@@ -195,3 +195,39 @@ Both input datasets are included in the published image. No GitHub authenticatio
 The published image was successfully tested without authentication. It processed 6,497 records, rejected zero records, and generated 13 summary records. The generated output matched the expected output.
 
 Evidence: [GHCR execution results](assets/ghcr-run.txt).
+
+## Extra Credit: Cloud Execution
+
+The published Docker image was successfully executed on an Amazon EC2 instance using AWS Academy Learner Lab.
+
+Cloud environment:
+- Amazon Linux 2023
+- EC2 t3.micro instance
+- Docker
+- GitHub Container Registry image version 1.0.0
+
+The pipeline was executed using:
+
+```bash
+mkdir -p output
+
+sudo docker run --rm --pull always \
+  -v "$(pwd)/output:/app/output" \
+  ghcr.io/audreytang02/wine-quality-etl:1.0.0
+```
+
+Cloud execution results:
+
+| Metric | Result |
+|--------|--------|
+| Records read | 6497 |
+| Records rejected | 0 |
+| Records accepted | 6497 |
+| Summary records written | 13 |
+| Elapsed time | 0.0256 seconds |
+
+The output CSV remained available in the mounted host directory after the container exited. The saved file contained 14 lines, including the header, and its values matched the expected output.
+
+### Cloud Execution Evidence
+
+![Successful AWS EC2 execution](assets/cloud-run.png)
