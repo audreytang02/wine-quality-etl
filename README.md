@@ -175,3 +175,23 @@ Development references:
 - Docker: https://docs.docker.com/
 
 AI assistance: ChatGPT was used to assist with pipeline implementation, automated tests, documentation, and development guidance.
+
+## Extra Credit: GitHub Container Registry
+
+The Docker image is publicly available through the GitHub Container Registry with version tag `1.0.0`.
+
+Run the published image without building it locally:
+
+```bash
+mkdir -p output
+
+docker run --rm --pull always \
+  -v "$(pwd)/output:/app/output" \
+  ghcr.io/audreytang02/wine-quality-etl:1.0.0
+```
+
+Both input datasets are included in the published image. No GitHub authentication or local Python installation is required.
+
+The published image was successfully tested without authentication. It processed 6,497 records, rejected zero records, and generated 13 summary records. The generated output matched the expected output.
+
+Evidence: [GHCR execution results](assets/ghcr-run.txt).
