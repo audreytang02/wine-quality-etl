@@ -1,0 +1,7 @@
+ETL pipeline completed successfully.
+Records read: 6497
+Records rejected: 0
+Records accepted: 6497
+Summary records written: 13
+Elapsed time: 0.0211 seconds
+Output saved to: output/wine_summary.csv
