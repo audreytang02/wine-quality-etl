@@ -19,7 +19,7 @@ Dataset: https://archive.ics.uci.edu/dataset/186/wine+quality
 
 ## Architecture
 
-![Wine Quality ETL Architecture](assets/architecture.png)
+![Wine Quality ETL Architecture](assets/architecture.jpg)
 
 The pipeline runs inside a single Docker container. The input and output directories are mounted from the host. The output remains available after the container exits.
 
